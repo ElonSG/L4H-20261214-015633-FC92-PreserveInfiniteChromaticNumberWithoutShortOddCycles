@@ -22,7 +22,7 @@ private theorem Erdos740.le_aleph0_of_coloring {V : Type u} (G : SimpleGraph V)
   · exact (csInf_le' (Erdos740.colors_self G)).trans (le_of_not_ge h)
 
 private theorem Erdos740.aleph0_lt_of_no_coloring {V : Type u} (G : SimpleGraph V)
-    (hc : ∀ c : G.Coloring ℕ, False) : ℵ₀ < sInf (Erdos740.colors G) := by
+    (hc : G.Coloring ℕ → False) : ℵ₀ < sInf (Erdos740.colors G) := by
   by_contra! hs
   have hmem : sInf (Erdos740.colors G) ∈ Erdos740.colors G :=
     csInf_mem ⟨_, Erdos740.colors_self G⟩
@@ -32,7 +32,7 @@ private theorem Erdos740.aleph0_lt_of_no_coloring {V : Type u} (G : SimpleGraph 
   exact hc (SimpleGraph.Coloring.mk (fun x => (embed (c x)).down)
     (fun {v w} h eq => c.valid h (embed.injective (ULift.ext eq))))
 
-theorem wishpool_disproof : ¬ wishpool_target_prop.{u} := by
+private theorem Erdos740.disproof : ¬ wishpool_target_prop.{u} := by
   classical
   intro h
   let α := (Cardinal.ord (ℵ₁ : Cardinal.{u})).ToType
@@ -48,3 +48,5 @@ theorem wishpool_disproof : ¬ wishpool_target_prop.{u} := by
   have hH := Erdos740.le_aleph0_of_coloring H.coe c
   change sInf (Erdos740.colors H.coe) = sInf (Erdos740.colors G) at hsame
   exact hG.not_ge (hsame ▸ hH)
+
+theorem wishpool_disproof : ¬ _root_.wishpool_target_prop := Erdos740.disproof
