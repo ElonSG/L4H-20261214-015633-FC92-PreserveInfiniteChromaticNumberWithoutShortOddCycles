@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-015633-FC92-PreserveInfiniteChromaticNumberWithoutShortOddCycles",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "dc75bf69c2158329a535a6b98de0409f21127f261ae7edcfeeae7daef13a1e79",
+      "source": {
+        "revision": "f064575b4fe3a91c8ae1886fdda6db221a233836",
+        "path": "README.md",
+        "sha256": "7273ab35860ca861fe1b136187a11ee55be478986ed5d27540ecd09ba3727580",
+        "authors": [
+          "Paul Erdős",
+          "András Hajnal"
+        ],
+        "locator": "Section VII, p. 15 of the Rényi Institute copy, first paragraph, immediately after Galvin’s question.",
+        "prior_credit": "Erdős and Hajnal posed the question. In the same paragraph, Erdős credits Vojtěch Rödl with the countably infinite, triangle-free case."
+      },
+      "reading": {
+        "en": {
+          "statement": "Must $G$ have a subgraph $H$ with $\\chi(H)=\\chi(G)$ in which every odd cycle has length greater than $r$?",
+          "title": "Erdős Problem 740 on Preserving Infinite Chromatic Number without Short Odd Cycles",
+          "value": "The formal statement specifies the full range of infinite chromatic numbers and checks whether each finite bound on odd cycle lengths can be met by a subgraph with exactly the same chromatic number."
+        },
+        "zh": {
+          "statement": "图 $G$ 是否一定有一个子图 $H$，满足 $\\chi(H)=\\chi(G)$，且 $H$ 中每个奇圈的长度都大于 $r$？",
+          "title": "排除短奇圈时能否保留无限色数（Erdős 第 740 题）",
+          "value": "形式化明确了色数遍历所有无限基数，也明确要求对每个有限长度阈值都能选出保留原色数的子图。"
+        }
+      }
+    }
+  }
 }
