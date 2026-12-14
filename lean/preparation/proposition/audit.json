@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "空图与有限图可作为 V 和 G 的实例，其色数有限，因此触发不了无限图的结论。",
+      "clause": "graph-domain",
+      "conclusion": "每个满足条件的母图都必须在自身的子图中提供所需见证。母图的顶点集合没有指定基数。",
+      "definitions": "SimpleGraph 的邻接关系为对称且无自环，边由邻接关系决定，因此符合题面使用的简单图。",
+      "dependencies": "固定 Mathlib 的 SimpleGraph 提供图约束，Type* 使目标随宇宙层级实例化，H.verts 同层。",
+      "hypotheses": "无限条件位于选定 G 之后，以 G 的色数衡量。原文 Galvin 问题后的主问沿用无限 m。",
+      "nonvacuity": "自然数上的完全图提供满足假设的具体母图，所有不同顶点相邻使其任一正规染色均为单射。",
+      "quantifiers": "先对顶点类型 V 全称量化，再对该类型上的全部简单图 G 量化，图可以有任意集合大小。",
+      "scope_and_credit": "Erdős 与 Hajnal 的主问允许任意集合大小。Land 的序列树图使用这一原文范围。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空顶点集可用空颜色集染色且取最小值零。有边图仍可用顶点恒等染色，集合总有元素。",
+      "clause": "cardinal-valued-coloring",
+      "conclusion": "原候选集的最小值至多为 |W|，所以它也属于截短集合。截短集合是原集合的子集，两个最小值相等。",
+      "definitions": "Cardinal.mk 取颜色类型的基数。Nonempty 要求至少有一项正规染色。sInf 对可行基数取最小值。",
+      "dependencies": "固定 Mathlib 的 Cardinal 条件完备良序与 selfColoring 支撑存在及最小值论证，截短与上游定义的等价由该论证给出。",
+      "hypotheses": "κ ≤ |W| 一项限定求最小值的候选集合。以顶点自身为颜色的恒等染色证明每个简单图都有满足上界的候选。",
+      "nonvacuity": "完全图的着色必须区分每一对顶点。在可数完全图和首不可数完全图上，该定义分别得到 ℵ₀ 与 ℵ₁。",
+      "quantifiers": "局部函数在母图和子图上用同一公式。对每个候选基数，存在一个等基数的颜色类型和一项正规染色。",
+      "scope_and_credit": "Formal Conjectures 的基数色数定义提供固定对照。本轮使用等值的局部定义恢复上一版缺失的依赖。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "有限色数图无需提供见证。恰为 ℵ₀ 的图与所有更高色数的图都位于结论的适用范围。",
+      "clause": "infinite-hypothesis",
+      "conclusion": "结论要求子图色数与 G 的具体色数相等。色数仅达到 ℵ₀ 无法见证 ℵ₁ 色数母图的要求。",
+      "definitions": "Cardinal.aleph0 是最小无限基数。该比较在基数序上进行，保留所有不同无限色数的区别。",
+      "dependencies": "Cardinal.aleph0 和基数序来自题仓锁定 Mathlib。比较使用修订后的 colorCardinal。",
+      "hypotheses": "色数等于或大于 ℵ₀ 均满足条件。原文用 m 指代无限色数，随后的 Rödl 特例取 m＝ℵ₀。",
+      "nonvacuity": "可数完全图有色数 ℵ₀，Land 的母图有色数 ℵ₁，两个实例均满足同一蕴含的前件。",
+      "quantifiers": "对每个 G 先计算色数，再判定无限色数前提。任意有限阈值的要求处于该蕴含的后件。",
+      "scope_and_credit": "Erdős 报告 Rödl 仅解决可数无限色数且无三角形的情形，留下其余无限基数和更大阈值。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "r 为零、一或二时简单图无相应长度的奇圈。r＝3 开始排除三角形，可触发真正的子图要求。",
+      "clause": "finite-cutoff",
+      "conclusion": "取 r＝2k 得原文长度至少 2k＋1。反向对正 r 取 k＝r，所得长度至少 2r＋1 就严格大于 r。",
+      "definitions": "ℕ 表示有限自然数。题面正整数范围从一开始，Lean 同时包含零，加上的实例有整图见证。",
+      "dependencies": "自然数严格序连接大于 r 与至少 r＋1。Mathlib 的 Subgraph.topIso 支撑小阈值时取整图。",
+      "hypotheses": "阈值与色数或顶点集大小无约束关系。原文对每个自然数 k 的长度下界允许任意有限截断。",
+      "nonvacuity": "可数完全图含有三角形，r＝3 时整个图无法直接作为见证。Land 在这个阈值排除所有候选 H。",
+      "quantifiers": "r 在 G 和无限色数前提之后全称量化，H 的存在量词在 r 之内，因此每个阈值可以另选子图。",
+      "scope_and_credit": "1981 年原问用 2k＋1 的下界。E740 索引和双语题面采用等价的任意有限上界表述。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "整图是可选子图。空子图也可选，但其色数为零，不能满足无限色数母图的色数等式。",
+      "clause": "ordinary-subgraph",
+      "conclusion": "用 H.coe 在 H.verts 上解释部分边关系，所得见证允许删去两个保留顶点之间的部分母图边。",
+      "definitions": "Subgraph 分别存储顶点集和保留邻接关系，并要求邻接为母图边及端点属于所选顶点集。",
+      "dependencies": "固定 Mathlib 的 Subgraph.adj_sub 和 edge_vert 约束保留的每条边，Subgraph.coe 给出所选图。",
+      "hypotheses": "原段对 Galvin 的相关结论专门写出 induced 的限制。Erdős 与 Hajnal 的下一句只要求 subgraph。",
+      "nonvacuity": "在一个三角形中保留三个顶点并删一条边，得到合法的普通子图，说明这一定义容许真正删边。",
+      "quantifiers": "固定母图和阈值后，在所有 G.Subgraph 中存在量化，所选子图可同时依赖 G 和 r。",
+      "scope_and_credit": "Land 的染色论证只使用 H 中保留的前缀边，因此覆盖该普通子图定义容许的全部见证。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "小阈值下取整图时，其子类型与母图同构，色数相等。无边子图无法保持无限的色数。",
+      "clause": "same-chromatic-number",
+      "conclusion": "同一子图既达到 G 的色数，又必须通过奇圈长度条件。分别选不同子图无法提供合取的见证。",
+      "definitions": "母图使用 V 和 G 计算色数。子图使用 H.verts 与 H.coe 计算色数，基数比较同层且为精确相等。",
+      "dependencies": "Subgraph.coe 给出子类型图，固定的正规染色定义支持沿图同构传输以比较两个色数。",
+      "hypotheses": "只有在母图色数至少为 ℵ₀ 时才要求这个存在结论，故等式也要求子图保留该具体无限色数。",
+      "nonvacuity": "当 G 的色数为 ℵ₁，而每个无三角形 H 仅至多可数可染时，r＝3 的色数等式无解。",
+      "quantifiers": "每个 G 和 r 只要有一个满足两项条件的 H，色数等式与后续圈约束共同作用于这个 H。",
+      "scope_and_credit": "原问两次使用同一 m。Land 定理 1 正是用 ℵ₁ 与至多 ℵ₀ 的严格差异否证这个合取。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "r＝3 的禁止条件正好是无三角形，偶圈可保留。没有奇圈时，整条全称长度限制自动满足。",
+      "clause": "odd-cycle-length",
+      "conclusion": "c.length > r 禁止所有长度至多 r 的奇圈，允许更长的奇圈。长度恰好为 r 的奇圈也被排除。",
+      "definitions": "IsCycle 要求圈为无重复边的非空闭游走，且闭合端之外的顶点互异。Odd 检查边数的奇偶。",
+      "dependencies": "Mathlib 的 Walk.length 和 Paths 中的 IsCycle 固定边数与圈的含义，简单图中的长度三圈对应三角形。",
+      "hypotheses": "正向命题不要求 H 含奇圈。两条蕴含明确把长度限制仅施于实际存在的奇圈。",
+      "nonvacuity": "三角形生成长三的奇圈，四圈不触发 Odd。含三角形的候选子图会在 r＝3 时失败。",
+      "quantifiers": "选定 H 后，对其每个顶点以及在该点闭合的每个游走量化。只有为圈且长度为奇数的游走触发不等式。",
+      "scope_and_credit": "原文限定 odd circuit。可数无限色数的全围长子问也限制短偶圈。Land 只需在 r＝3 用三角形否证主问。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "bddbde4dd5cc0e1f65bb799afb89a4068a04a4b4be601c30b461fcd256e7a81b",
+  "repository": "lean4human/L4H-20261214-015633-FC92-PreserveInfiniteChromaticNumberWithoutShortOddCycles",
+  "reviewer_operation": "site-review-1AUB5fZ3b8wR69yrSDWxpKm6YdIL3YJsZO-qsCo-Lcw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "1981 年原版第 VII 节存档本第 15 页的原句先承接无限基数 m，再问同色数子图与最短奇圈的下界。同段只把 m＝ℵ₀、k＝2 的肯定特例归功于 Rödl。冻结目标保留任意图、同一无限色数、每阈值各选子图及奇圈限制四项要求。r＝2k 与 k＝r 分别给出两个方向，r＝0 可取整图。Land 定理 1 用 ℵ₁ 色数图和 r＝3 否证完全相同的全称主问。邻近围长、降色数及后来的输入色数阈值问题各自有额外或不同条件。",
+  "source_digest": "f4e7197935227ba7cb4c13a5fc08fc9d23031c9406a7a03a28d17908017186d1",
+  "target_id": "proposition"
+}

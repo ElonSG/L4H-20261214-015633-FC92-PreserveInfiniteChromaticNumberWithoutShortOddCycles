@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "730010f3648b42f93d5af811bcfba2aaafc8914e7f611508e4ec2bb8d11a0eca",
-      "source": {
-        "revision": "deaeb9d11623cc2e773b84ab23a76e83503cad74",
-        "path": "README.md",
-        "sha256": "f4e7197935227ba7cb4c13a5fc08fc9d23031c9406a7a03a28d17908017186d1",
-        "authors": [
-          "Paul Erdős",
-          "András Hajnal"
-        ],
-        "locator": "Section VII, p. 15 of the Rényi Institute copy, first paragraph, immediately after Galvin’s question.",
-        "prior_credit": "Erdős and Hajnal posed the question. In the same paragraph, Erdős credits Vojtěch Rödl with the countably infinite, triangle-free case."
-      },
       "reading": {
         "en": {
           "statement": "Must $G$ have a subgraph $H$ with $\\chi(H)=\\chi(G)$ in which every odd cycle has length greater than $r$?",
@@ -36,7 +23,44 @@
           "title": "排除短奇圈时能否保留无限色数（Erdős 第 740 题）",
           "value": "形式化明确了色数遍历所有无限基数，也明确要求对每个有限长度阈值都能选出保留原色数的子图。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "简单图的圈至少长三，r＝0、1、2 都可以取整图。r＝3 正好要求无三角形。没有奇圈时长度条件自动成立。色数为 ℵ₀ 的图仍满足假设。",
+        "correspondence": {
+          "conclusion": "同一子图同时具有与原图相等的色数，并且每个奇圈都严格长于阈值。证明该正向命题给出肯定回答，证明其否定给出反例图和一个失败阈值。",
+          "correspondence": "取 r＝2k 可从冻结目标推出原问的下界 2k＋1。反向对每个正整数 r 取 k＝r 即可。r＝0 可取整图。色数定义中的顶点基数上界保留恒等染色及所有比它更小的可行基数，故与固定基准取到同一个最小值。",
+          "definitions": "简单图由无自环的对称邻接关系给出。普通子图可删点删边。新目标对允许正规染色且至多有顶点集那么多颜色的基数取下确界，恒等染色保证这个限制保留最小值。奇圈是奇数条边的简单闭圈。",
+          "hypotheses": "对每个顶点类型及其简单图，在色数至少为 ℵ₀ 时，要求应对每个自然数阈值。顶点集大小不受色数约束，子图选择可依赖图和阈值。",
+          "reviewer": "site-review-1AUB5fZ3b8wR69yrSDWxpKm6YdIL3YJsZO-qsCo-Lcw",
+          "scope": "仅收录任意无限色数下保留原色数并排除所有给定长度以内的奇圈这一主问。相邻的 Galvin 降低色数问题和可数色数且排除偶圈的围长问题各有自己的条件。1971 年无三角形提问对应 r＝3。",
+          "source_statement": "1981 年 Combinatorica 论文第 VII 节，Rényi 存档本第 15 页首段，在 Galvin 问题之后，Erdős 与 Hajnal 问无限色数为 m 的图是否有同色数子图，使其最短奇圈至少长 2k＋1。"
+        },
+        "dependencies": "题仓锁定的 Mathlib 提供 Cardinal 的良序及下确界、正规 Coloring 与 selfColoring、普通 Subgraph.coe、Walk.length 和 IsCycle。局部色数定义由这些对象构成。固定 Formal Conjectures 声明和外部解答用于比对，题仓 Target.lean 仅导入 Mathlib。",
+        "domains": "顶点集为任意 Lean 类型，基数与颜色类型使用顶点所在的宇宙层级。子图 H 的图结构在 H.verts 的顶点子类型上定义。r 是任意有限自然数，圈的长度按边数计。",
+        "evidence": {
+          "audit_sha256": "4c9e55dc141bbdfed06f99ef9df4e20716cb0f2061cae005e1d81470ee5f7fb4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "bddbde4dd5cc0e1f65bb799afb89a4068a04a4b4be601c30b461fcd256e7a81b"
+        },
+        "nonvacuity": "可数无限完全图的正规染色必为单射，恒等染色达到可数无限色数。它含有三角形，说明 r＝3 需要实质选择子图。Land 的 ℵ₁ 色数反例证明这个要求可能失败。",
+        "preparer": "site-publication-deaeb9d11623cc2e773b84ab23a76e83503cad74",
+        "reviewer": "site-review-1AUB5fZ3b8wR69yrSDWxpKm6YdIL3YJsZO-qsCo-Lcw",
+        "source_sha256": "f4e7197935227ba7cb4c13a5fc08fc9d23031c9406a7a03a28d17908017186d1",
+        "target_digest": "730010f3648b42f93d5af811bcfba2aaafc8914e7f611508e4ec2bb8d11a0eca"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "András Hajnal"
+        ],
+        "locator": "Section VII, p. 15 of the Rényi Institute copy, first paragraph, immediately after Galvin’s question.",
+        "path": "README.md",
+        "prior_credit": "Erdős and Hajnal posed the question. In the same paragraph, Erdős credits Vojtěch Rödl with the countably infinite, triangle-free case.",
+        "revision": "deaeb9d11623cc2e773b84ab23a76e83503cad74",
+        "sha256": "f4e7197935227ba7cb4c13a5fc08fc9d23031c9406a7a03a28d17908017186d1"
+      },
+      "state": "ready",
+      "target_digest": "730010f3648b42f93d5af811bcfba2aaafc8914e7f611508e4ec2bb8d11a0eca"
     }
   }
 }
