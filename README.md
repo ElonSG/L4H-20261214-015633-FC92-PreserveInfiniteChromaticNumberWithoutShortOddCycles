@@ -20,7 +20,7 @@ Location: Section VII, p. 15 of the Rényi Institute copy, first paragraph, imme
 
 Erdős and Hajnal posed the question. In the same paragraph, Erdős credits Vojtěch Rödl with the countably infinite, triangle-free case.
 
-Previous manuscript commit: `f064575b4fe3a91c8ae1886fdda6db221a233836`
+Previous manuscript commit: `36a26318b0c854e94dac78b52c562d58185642cd`
 
 ## 中文题名
 
