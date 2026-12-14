@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "dc75bf69c2158329a535a6b98de0409f21127f261ae7edcfeeae7daef13a1e79",
       "source": {
-        "revision": "f064575b4fe3a91c8ae1886fdda6db221a233836",
+        "revision": "36a26318b0c854e94dac78b52c562d58185642cd",
         "path": "README.md",
-        "sha256": "7273ab35860ca861fe1b136187a11ee55be478986ed5d27540ecd09ba3727580",
+        "sha256": "284a4684d41e3773500995e1cb3a7398d0a654a8d493922a49ee981b65fe02f3",
         "authors": [
           "Paul Erdős",
           "András Hajnal"
